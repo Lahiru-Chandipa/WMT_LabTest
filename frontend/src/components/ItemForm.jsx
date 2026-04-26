@@ -5,6 +5,7 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
     initialValues || {
       name: "",
       category: "",
+      StockQuantity: "",
       price: "",
       description: "",
       imageUrl: "",
@@ -20,6 +21,7 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
     e.preventDefault();
     onSubmit({
       ...formData,
+      StockQuantity: Number(formData.StockQuantity),
       price: Number(formData.price),
     });
   };
@@ -33,6 +35,15 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
 
       <label>Category</label>
       <input name="category" value={formData.category} onChange={handleChange} required />
+
+      <label>Stock Quantity</label>
+      <input
+        type="number"
+        name="StockQuantity"
+        value={formData.StockQuantity}
+        onChange={handleChange}
+        required
+      />
 
       <label>Price</label>
       <input
