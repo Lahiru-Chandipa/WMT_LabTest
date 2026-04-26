@@ -12,6 +12,11 @@ const itemSchema = new mongoose.Schema(
       required: [true, "Category is required"],
       trim: true,
     },
+    StockQuantity: {
+      type: Number,
+      required: [true, "Stock Quantity is required"],
+      min: [0, "Stock Quantity cannot be negative"],
+    },
     price: {
       type: Number,
       required: [true, "Price is required"],
